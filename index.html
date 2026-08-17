@@ -1,0 +1,3336 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Restaurant Management System</title>
+
+<style>
+
+/* =========================================================
+   GLOBAL CSS
+========================================================= */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:Arial,sans-serif;
+    background:#f4f5f7;
+    color:#222;
+}
+
+button,
+input,
+select{
+    font-family:inherit;
+}
+
+
+/* =========================================================
+   PAGE 1 : LOGIN PAGE
+   صفحة تسجيل الدخول
+========================================================= */
+
+.login-page{
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:linear-gradient(135deg,#7f0000,#222);
+}
+
+.login-box{
+    width:420px;
+    max-width:92%;
+    background:white;
+    padding:40px;
+    border-radius:20px;
+    box-shadow:0 20px 60px rgba(0,0,0,.4);
+    text-align:center;
+}
+
+.logo{
+    width:80px;
+    height:80px;
+    margin:auto;
+    border-radius:50%;
+    background:#b71c1c;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:38px;
+    color:white;
+}
+
+.login-box h1{
+    margin-top:15px;
+}
+
+.login-box p{
+    color:#777;
+    margin:8px 0 25px;
+}
+
+.input-group{
+    text-align:left;
+    margin-bottom:18px;
+}
+
+.input-group label{
+    display:block;
+    margin-bottom:7px;
+    font-weight:bold;
+}
+
+.input-group input{
+    width:100%;
+    padding:13px;
+    border:1px solid #ddd;
+    border-radius:8px;
+    outline:none;
+}
+
+.input-group input:focus{
+    border-color:#b71c1c;
+}
+
+.login-btn{
+    width:100%;
+    padding:14px;
+    border:none;
+    border-radius:8px;
+    background:#b71c1c;
+    color:white;
+    font-size:16px;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+.login-btn:hover{
+    background:#7f0000;
+}
+
+.demo{
+    margin-top:15px;
+    padding:10px;
+    background:#fff3e0;
+    border-radius:8px;
+    font-size:13px;
+}
+
+
+/* =========================================================
+   MAIN APPLICATION
+========================================================= */
+
+.app{
+    display:none;
+    min-height:100vh;
+}
+
+
+/* =========================================================
+   SIDEBAR
+   القائمة الجانبية
+========================================================= */
+
+.sidebar{
+    position:fixed;
+    left:0;
+    top:0;
+    bottom:0;
+    width:250px;
+    background:#171717;
+    color:white;
+}
+
+.sidebar-header{
+    height:80px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    border-bottom:1px solid #333;
+}
+
+.sidebar-header h2{
+    color:#ffb300;
+}
+
+.navigation{
+    padding:18px 12px;
+}
+
+.navigation button{
+    width:100%;
+    padding:14px;
+    margin-bottom:6px;
+    border:none;
+    border-radius:8px;
+    background:transparent;
+    color:#ddd;
+    text-align:left;
+    cursor:pointer;
+    font-size:14px;
+}
+
+.navigation button:hover,
+.navigation button.active{
+    background:#b71c1c;
+    color:white;
+}
+
+.nav-icon{
+    display:inline-block;
+    width:28px;
+    font-size:18px;
+}
+
+
+/* =========================================================
+   MAIN AREA
+========================================================= */
+
+.main{
+    margin-left:250px;
+    min-height:100vh;
+}
+
+.topbar{
+    height:80px;
+    background:white;
+    border-bottom:1px solid #ddd;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:0 30px;
+}
+
+.topbar h1{
+    font-size:24px;
+}
+
+.user-area{
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+
+.avatar{
+    width:42px;
+    height:42px;
+    border-radius:50%;
+    background:#b71c1c;
+    color:white;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-weight:bold;
+}
+
+.logout-btn{
+    border:none;
+    background:#eee;
+    padding:9px 13px;
+    border-radius:7px;
+    cursor:pointer;
+}
+
+.content{
+    padding:30px;
+}
+
+
+/* =========================================================
+   PAGE SYSTEM
+========================================================= */
+
+.page{
+    display:none;
+}
+
+.page.active{
+    display:block;
+}
+
+
+/* =========================================================
+   COMMON CARDS
+========================================================= */
+
+.card{
+    background:white;
+    padding:25px;
+    border-radius:12px;
+    margin-bottom:25px;
+    box-shadow:0 5px 20px rgba(0,0,0,.05);
+}
+
+.card-header{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    margin-bottom:20px;
+}
+
+
+/* =========================================================
+   BUTTONS
+========================================================= */
+
+.btn{
+    border:none;
+    padding:10px 16px;
+    border-radius:7px;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+.btn-primary{
+    background:#b71c1c;
+    color:white;
+}
+
+.btn-success{
+    background:#2e7d32;
+    color:white;
+}
+
+.btn-warning{
+    background:#ef6c00;
+    color:white;
+}
+
+.btn-danger{
+    background:#d32f2f;
+    color:white;
+}
+
+.btn-blue{
+    background:#1976d2;
+    color:white;
+}
+
+.btn-gray{
+    background:#ddd;
+}
+
+
+/* =========================================================
+   PAGE 2 : DASHBOARD
+   لوحة التحكم
+========================================================= */
+
+.stats-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:20px;
+    margin-bottom:25px;
+}
+
+.stat-card{
+    background:white;
+    padding:25px;
+    border-radius:12px;
+    box-shadow:0 5px 20px rgba(0,0,0,.05);
+}
+
+.stat-icon{
+    font-size:28px;
+    margin-bottom:12px;
+}
+
+.stat-title{
+    color:#777;
+}
+
+.stat-value{
+    font-size:28px;
+    font-weight:bold;
+    margin-top:8px;
+}
+
+
+/* =========================================================
+   TABLES
+========================================================= */
+
+.table-container{
+    overflow-x:auto;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    min-width:650px;
+}
+
+th,
+td{
+    padding:14px;
+    border-bottom:1px solid #ddd;
+    text-align:left;
+}
+
+th{
+    background:#fafafa;
+}
+
+
+/* =========================================================
+   PAGE 3 : SALES / POS
+   شاشة المبيعات واستقبال الطلبات
+========================================================= */
+
+.pos-layout{
+    display:grid;
+    grid-template-columns:1.5fr 1fr;
+    gap:20px;
+}
+
+.category-buttons{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+    margin-bottom:18px;
+}
+
+.category-btn{
+    border:none;
+    padding:9px 14px;
+    border-radius:20px;
+    background:#eee;
+    cursor:pointer;
+}
+
+.category-btn.active{
+    background:#b71c1c;
+    color:white;
+}
+
+.product-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:15px;
+}
+
+.product-card{
+    border:1px solid #ddd;
+    border-radius:10px;
+    padding:18px;
+    cursor:pointer;
+    background:white;
+}
+
+.product-card:hover{
+    border-color:#b71c1c;
+}
+
+.product-icon{
+    font-size:35px;
+    margin-bottom:10px;
+}
+
+.product-card p{
+    color:#777;
+    font-size:13px;
+}
+
+.product-price{
+    color:#b71c1c;
+    font-size:18px;
+    font-weight:bold;
+    margin-top:10px;
+}
+
+.order-panel{
+    background:white;
+    border-radius:12px;
+    padding:25px;
+    height:max-content;
+    position:sticky;
+    top:20px;
+}
+
+.customer-input{
+    width:100%;
+    padding:12px;
+    border:1px solid #ddd;
+    border-radius:7px;
+    margin-bottom:15px;
+}
+
+.cart-item{
+    display:flex;
+    justify-content:space-between;
+    gap:10px;
+    padding:12px 0;
+    border-bottom:1px solid #ddd;
+}
+
+.cart-item-info{
+    flex:1;
+}
+
+.cart-item-name{
+    font-weight:bold;
+}
+
+.quantity-controls{
+    display:flex;
+    align-items:center;
+    gap:6px;
+    margin-top:6px;
+}
+
+.quantity-controls button{
+    width:27px;
+    height:27px;
+    border:none;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+.cart-price{
+    font-weight:bold;
+    color:#b71c1c;
+}
+
+.cart-summary{
+    margin-top:20px;
+    border-top:1px solid #ddd;
+    padding-top:15px;
+}
+
+.summary-row{
+    display:flex;
+    justify-content:space-between;
+    margin-bottom:10px;
+}
+
+.total-row{
+    font-size:21px;
+    font-weight:bold;
+    color:#b71c1c;
+}
+
+.payment-select{
+    width:100%;
+    padding:11px;
+    border:1px solid #ddd;
+    border-radius:7px;
+    margin:12px 0;
+}
+
+.place-order{
+    width:100%;
+    padding:14px;
+    border:none;
+    border-radius:8px;
+    background:#b71c1c;
+    color:white;
+    font-weight:bold;
+    cursor:pointer;
+    font-size:16px;
+}
+
+
+/* =========================================================
+   PAGE 4 : MENU & ITEMS MANAGEMENT
+   إدارة المنيو والأصناف
+========================================================= */
+
+.form-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:15px;
+    margin-bottom:20px;
+}
+
+.form-group{
+    display:flex;
+    flex-direction:column;
+    gap:7px;
+}
+
+.form-group label{
+    font-weight:bold;
+}
+
+.form-group input,
+.form-group select{
+    padding:12px;
+    border:1px solid #ddd;
+    border-radius:7px;
+}
+
+
+/* =========================================================
+   PAGE 5 : CURRENT ORDERS & KITCHEN
+   الطلبات الحالية والمطبخ
+========================================================= */
+
+.kitchen-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:15px;
+}
+
+.kitchen-column{
+    background:#e9eaec;
+    padding:15px;
+    border-radius:10px;
+    min-height:450px;
+}
+
+.kitchen-column h3{
+    text-align:center;
+    margin-bottom:15px;
+}
+
+.order-card{
+    background:white;
+    padding:15px;
+    border-radius:9px;
+    margin-bottom:12px;
+}
+
+.order-head{
+    display:flex;
+    justify-content:space-between;
+    gap:5px;
+    margin-bottom:10px;
+    font-weight:bold;
+}
+
+.order-items{
+    padding-left:18px;
+    margin-bottom:12px;
+}
+
+.order-total{
+    border-top:1px solid #ddd;
+    padding-top:10px;
+    font-weight:bold;
+    margin-bottom:10px;
+}
+
+
+/* =========================================================
+   PAGE 6 : SALES REPORTS
+   تقارير المبيعات
+========================================================= */
+
+.report-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:20px;
+    margin-bottom:25px;
+}
+
+.report-card{
+    background:white;
+    padding:25px;
+    border-radius:12px;
+    box-shadow:0 5px 20px rgba(0,0,0,.05);
+}
+
+.report-card h4{
+    color:#777;
+}
+
+.report-card h2{
+    margin-top:10px;
+    color:#b71c1c;
+}
+
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media(max-width:1100px){
+
+    .stats-grid{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .product-grid{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .kitchen-grid{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+}
+
+@media(max-width:800px){
+
+    .sidebar{
+        width:70px;
+    }
+
+    .sidebar-header h2{
+        font-size:0;
+    }
+
+    .sidebar-header h2::after{
+        content:"🍽️";
+        font-size:25px;
+    }
+
+    .navigation button{
+        text-align:center;
+        font-size:0;
+    }
+
+    .nav-icon{
+        font-size:20px;
+    }
+
+    .main{
+        margin-left:70px;
+    }
+
+    .pos-layout{
+        grid-template-columns:1fr;
+    }
+
+    .order-panel{
+        position:static;
+    }
+
+    .form-grid{
+        grid-template-columns:1fr;
+    }
+
+}
+
+@media(max-width:550px){
+
+    .stats-grid{
+        grid-template-columns:1fr;
+    }
+
+    .product-grid{
+        grid-template-columns:1fr;
+    }
+
+    .kitchen-grid{
+        grid-template-columns:1fr;
+    }
+
+    .content{
+        padding:15px;
+    }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+
+<!-- =========================================================
+     PAGE 1 : LOGIN PAGE
+     صفحة تسجيل الدخول
+========================================================= -->
+
+<section
+    class="login-page"
+    id="loginPage"
+>
+
+    <div class="login-box">
+
+        <div class="logo">
+            🍽️
+        </div>
+
+        <h1>
+            Restaurant Pro
+        </h1>
+
+        <p>
+            Restaurant Management System
+        </p>
+
+        <div class="input-group">
+
+            <label>
+                Username
+            </label>
+
+            <input
+                type="text"
+                id="username"
+                placeholder="Enter username"
+                autocomplete="username"
+            >
+
+        </div>
+
+        <div class="input-group">
+
+            <label>
+                Password
+            </label>
+
+            <input
+                type="password"
+                id="password"
+                placeholder="Enter password"
+                autocomplete="current-password"
+            >
+
+        </div>
+
+        <button
+            type="button"
+            class="login-btn"
+            onclick="login()"
+        >
+            Login
+        </button>
+
+        <div class="demo">
+            Username: <b>admin</b>
+            &nbsp; | &nbsp;
+            Password: <b>1234</b>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     MAIN APPLICATION
+========================================================= -->
+
+<div
+    class="app"
+    id="app"
+>
+
+
+<!-- =========================================================
+     SIDEBAR
+========================================================= -->
+
+<aside class="sidebar">
+
+    <div class="sidebar-header">
+        <h2>RESTAURANT</h2>
+    </div>
+
+    <nav class="navigation">
+
+        <button
+            class="active"
+            type="button"
+            onclick="showPage('dashboard',this)"
+        >
+            <span class="nav-icon">📊</span>
+            Dashboard
+        </button>
+
+        <button
+            type="button"
+            onclick="showPage('sales',this)"
+        >
+            <span class="nav-icon">🛒</span>
+            Sales / POS
+        </button>
+
+        <button
+            type="button"
+            onclick="showPage('menu',this)"
+        >
+            <span class="nav-icon">🍔</span>
+            Menu & Items
+        </button>
+
+        <button
+            type="button"
+            onclick="showPage('kitchen',this)"
+        >
+            <span class="nav-icon">👨‍🍳</span>
+            Kitchen
+        </button>
+
+        <button
+            type="button"
+            onclick="showPage('reports',this)"
+        >
+            <span class="nav-icon">📈</span>
+            Sales Reports
+        </button>
+
+    </nav>
+
+</aside>
+
+
+<!-- =========================================================
+     MAIN CONTENT
+========================================================= -->
+
+<main class="main">
+
+<header class="topbar">
+
+    <h1 id="pageTitle">
+        Dashboard
+    </h1>
+
+    <div class="user-area">
+
+        <div class="avatar">
+            A
+        </div>
+
+        <span>
+            Admin
+        </span>
+
+        <button
+            type="button"
+            class="logout-btn"
+            onclick="logout()"
+        >
+            Logout
+        </button>
+
+    </div>
+
+</header>
+
+
+<div class="content">
+
+
+<!-- =========================================================
+     PAGE 2 : DASHBOARD
+     لوحة التحكم
+========================================================= -->
+
+<section
+    class="page active"
+    id="dashboard"
+>
+
+    <div class="stats-grid">
+
+        <div class="stat-card">
+
+            <div class="stat-icon">
+                💰
+            </div>
+
+            <div class="stat-title">
+                Total Sales
+            </div>
+
+            <div
+                class="stat-value"
+                id="dashboardTotalSales"
+            >
+                $0
+            </div>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <div class="stat-icon">
+                🧾
+            </div>
+
+            <div class="stat-title">
+                Total Orders
+            </div>
+
+            <div
+                class="stat-value"
+                id="dashboardOrders"
+            >
+                0
+            </div>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <div class="stat-icon">
+                🍔
+            </div>
+
+            <div class="stat-title">
+                Menu Items
+            </div>
+
+            <div
+                class="stat-value"
+                id="dashboardItems"
+            >
+                0
+            </div>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <div class="stat-icon">
+                📅
+            </div>
+
+            <div class="stat-title">
+                Today's Sales
+            </div>
+
+            <div
+                class="stat-value"
+                id="dashboardToday"
+            >
+                $0
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="card">
+
+        <div class="card-header">
+
+            <h2>
+                Recent Orders
+            </h2>
+
+        </div>
+
+        <div
+            class="table-container"
+            id="recentOrders"
+        ></div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     PAGE 3 : SALES / POS
+     شاشة المبيعات واستقبال الطلبات
+========================================================= -->
+
+<section
+    class="page"
+    id="sales"
+>
+
+    <div class="pos-layout">
+
+
+        <!-- PRODUCTS -->
+
+        <div class="card">
+
+            <div class="card-header">
+
+                <h2>
+                    Take New Order
+                </h2>
+
+            </div>
+
+
+            <input
+                class="customer-input"
+                id="customerName"
+                placeholder="Customer name"
+            >
+
+
+            <div class="category-buttons">
+
+                <button
+                    class="category-btn active"
+                    type="button"
+                    onclick="filterProducts('All',this)"
+                >
+                    All
+                </button>
+
+                <button
+                    class="category-btn"
+                    type="button"
+                    onclick="filterProducts('Burgers',this)"
+                >
+                    Burgers
+                </button>
+
+                <button
+                    class="category-btn"
+                    type="button"
+                    onclick="filterProducts('Pizza',this)"
+                >
+                    Pizza
+                </button>
+
+                <button
+                    class="category-btn"
+                    type="button"
+                    onclick="filterProducts('Pasta',this)"
+                >
+                    Pasta
+                </button>
+
+                <button
+                    class="category-btn"
+                    type="button"
+                    onclick="filterProducts('Chicken',this)"
+                >
+                    Chicken
+                </button>
+
+                <button
+                    class="category-btn"
+                    type="button"
+                    onclick="filterProducts('Drinks',this)"
+                >
+                    Drinks
+                </button>
+
+                <button
+                    class="category-btn"
+                    type="button"
+                    onclick="filterProducts('Desserts',this)"
+                >
+                    Desserts
+                </button>
+
+            </div>
+
+
+            <div
+                class="product-grid"
+                id="productGrid"
+            ></div>
+
+        </div>
+
+
+        <!-- CURRENT ORDER -->
+
+        <div class="order-panel">
+
+            <h2>
+                Current Order
+            </h2>
+
+            <div id="cartContainer"></div>
+
+            <div class="cart-summary">
+
+                <div class="summary-row">
+
+                    <span>
+                        Subtotal
+                    </span>
+
+                    <b id="cartSubtotal">
+                        $0
+                    </b>
+
+                </div>
+
+
+                <div class="summary-row">
+
+                    <span>
+                        Tax 14%
+                    </span>
+
+                    <b id="cartTax">
+                        $0
+                    </b>
+
+                </div>
+
+
+                <div class="summary-row total-row">
+
+                    <span>
+                        Total
+                    </span>
+
+                    <span id="cartTotal">
+                        $0
+                    </span>
+
+                </div>
+
+
+                <select
+                    class="payment-select"
+                    id="paymentMethod"
+                >
+
+                    <option value="Cash">
+                        Cash
+                    </option>
+
+                    <option value="Card">
+                        Card
+                    </option>
+
+                    <option value="Online">
+                        Online
+                    </option>
+
+                </select>
+
+
+                <button
+                    type="button"
+                    class="place-order"
+                    onclick="placeOrder()"
+                >
+                    Place Order
+                </button>
+
+
+                <button
+                    type="button"
+                    class="btn btn-gray"
+                    style="width:100%;margin-top:8px;"
+                    onclick="clearCart()"
+                >
+                    Clear Order
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="card">
+
+        <div class="card-header">
+
+            <h2>
+                Completed Sales
+            </h2>
+
+        </div>
+
+        <div
+            class="table-container"
+            id="salesTable"
+        ></div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     PAGE 4 : MENU & ITEMS MANAGEMENT
+     إدارة المنيو والأصناف
+========================================================= -->
+
+<section
+    class="page"
+    id="menu"
+>
+
+    <div class="card">
+
+        <div class="card-header">
+
+            <h2>
+                Add New Menu Item
+            </h2>
+
+        </div>
+
+
+        <div class="form-grid">
+
+            <div class="form-group">
+
+                <label>
+                    Item Name
+                </label>
+
+                <input
+                    id="newItemName"
+                    placeholder="Example: Beef Burger"
+                >
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>
+                    Category
+                </label>
+
+                <select id="newItemCategory">
+
+                    <option>
+                        Burgers
+                    </option>
+
+                    <option>
+                        Pizza
+                    </option>
+
+                    <option>
+                        Pasta
+                    </option>
+
+                    <option>
+                        Chicken
+                    </option>
+
+                    <option>
+                        Drinks
+                    </option>
+
+                    <option>
+                        Desserts
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>
+                    Price
+                </label>
+
+                <input
+                    type="number"
+                    id="newItemPrice"
+                    placeholder="0"
+                >
+
+            </div>
+
+        </div>
+
+
+        <button
+            type="button"
+            class="btn btn-primary"
+            onclick="addMenuItem()"
+        >
+            + Add Item
+        </button>
+
+    </div>
+
+
+    <div class="card">
+
+        <div class="card-header">
+
+            <h2>
+                Menu Items
+            </h2>
+
+            <input
+                style="
+                    padding:10px;
+                    border:1px solid #ddd;
+                    border-radius:7px;
+                "
+                placeholder="Search..."
+                oninput="renderMenu(this.value)"
+            >
+
+        </div>
+
+
+        <div
+            class="table-container"
+            id="menuTable"
+        ></div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     PAGE 5 : CURRENT ORDERS & KITCHEN
+     الطلبات الحالية والمطبخ
+========================================================= -->
+
+<section
+    class="page"
+    id="kitchen"
+>
+
+    <div class="kitchen-grid">
+
+        <div class="kitchen-column">
+
+            <h3>
+                🆕 New Orders
+            </h3>
+
+            <div id="newOrders"></div>
+
+        </div>
+
+
+        <div class="kitchen-column">
+
+            <h3>
+                👨‍🍳 Preparing
+            </h3>
+
+            <div id="preparingOrders"></div>
+
+        </div>
+
+
+        <div class="kitchen-column">
+
+            <h3>
+                🍽️ Ready
+            </h3>
+
+            <div id="readyOrders"></div>
+
+        </div>
+
+
+        <div class="kitchen-column">
+
+            <h3>
+                ✅ Completed
+            </h3>
+
+            <div id="completedOrders"></div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     PAGE 6 : SALES REPORTS
+     تقارير المبيعات
+========================================================= -->
+
+<section
+    class="page"
+    id="reports"
+>
+
+    <div class="report-grid">
+
+        <div class="report-card">
+
+            <h4>
+                Total Sales
+            </h4>
+
+            <h2 id="reportTotal">
+                $0
+            </h2>
+
+        </div>
+
+
+        <div class="report-card">
+
+            <h4>
+                Completed Orders
+            </h4>
+
+            <h2 id="reportOrders">
+                0
+            </h2>
+
+        </div>
+
+
+        <div class="report-card">
+
+            <h4>
+                Average Order
+            </h4>
+
+            <h2 id="reportAverage">
+                $0
+            </h2>
+
+        </div>
+
+    </div>
+
+
+    <div class="card">
+
+        <div class="card-header">
+
+            <h2>
+                Sales Report
+            </h2>
+
+            <button
+                type="button"
+                class="btn btn-primary"
+                onclick="window.print()"
+            >
+                🖨️ Print Report
+            </button>
+
+        </div>
+
+
+        <div
+            class="table-container"
+            id="reportTable"
+        ></div>
+
+    </div>
+
+</section>
+
+
+</div>
+
+</main>
+
+</div>
+
+
+<script>
+
+/* =========================================================
+   DATABASE
+   قاعدة البيانات المحلية
+========================================================= */
+
+const DB_KEY = "restaurant_management_db";
+
+
+const defaultDB = {
+
+    menu:[
+        {
+            id:1,
+            name:"Classic Burger",
+            category:"Burgers",
+            price:150,
+            available:true
+        },
+        {
+            id:2,
+            name:"Chicken Pizza",
+            category:"Pizza",
+            price:180,
+            available:true
+        },
+        {
+            id:3,
+            name:"Pasta Alfredo",
+            category:"Pasta",
+            price:130,
+            available:true
+        },
+        {
+            id:4,
+            name:"Grilled Chicken",
+            category:"Chicken",
+            price:220,
+            available:true
+        },
+        {
+            id:5,
+            name:"Fresh Juice",
+            category:"Drinks",
+            price:60,
+            available:true
+        },
+        {
+            id:6,
+            name:"Chocolate Cake",
+            category:"Desserts",
+            price:90,
+            available:true
+        }
+    ],
+
+    orders:[],
+
+    sales:[]
+
+};
+
+
+/* =========================================================
+   DATABASE FUNCTIONS
+========================================================= */
+
+function getDB(){
+
+    const data =
+        localStorage.getItem(DB_KEY);
+
+    if(!data){
+
+        const freshDB =
+            JSON.parse(
+                JSON.stringify(defaultDB)
+            );
+
+        localStorage.setItem(
+            DB_KEY,
+            JSON.stringify(freshDB)
+        );
+
+        return freshDB;
+    }
+
+    return JSON.parse(data);
+}
+
+
+function saveDB(db){
+
+    localStorage.setItem(
+        DB_KEY,
+        JSON.stringify(db)
+    );
+
+}
+
+
+/* =========================================================
+   PAGE 1 : LOGIN FUNCTIONS
+   وظائف تسجيل الدخول
+========================================================= */
+
+function login(){
+
+    const username =
+        document
+        .getElementById("username")
+        .value
+        .trim();
+
+    const password =
+        document
+        .getElementById("password")
+        .value
+        .trim();
+
+
+    if(
+        username === "admin" &&
+        password === "1234"
+    ){
+
+        localStorage.setItem(
+            "restaurant_logged_in",
+            "true"
+        );
+
+
+        document
+        .getElementById("loginPage")
+        .style.display = "none";
+
+
+        document
+        .getElementById("app")
+        .style.display = "block";
+
+
+        refreshAll();
+
+    }
+    else{
+
+        alert(
+            "Wrong username or password!"
+        );
+
+    }
+
+}
+
+
+/* =========================================================
+   LOGOUT
+========================================================= */
+
+function logout(){
+
+    localStorage.removeItem(
+        "restaurant_logged_in"
+    );
+
+
+    document
+    .getElementById("app")
+    .style.display = "none";
+
+
+    document
+    .getElementById("loginPage")
+    .style.display = "flex";
+
+
+    document
+    .getElementById("username")
+    .value = "";
+
+
+    document
+    .getElementById("password")
+    .value = "";
+
+}
+
+
+/* =========================================================
+   PAGE NAVIGATION
+   التنقل بين الصفحات
+========================================================= */
+
+function showPage(page,button){
+
+    document
+    .querySelectorAll(".page")
+    .forEach(
+        p =>
+        p.classList.remove("active")
+    );
+
+
+    const selectedPage =
+        document.getElementById(page);
+
+
+    if(selectedPage){
+
+        selectedPage.classList.add("active");
+
+    }
+
+
+    document
+    .querySelectorAll(
+        ".navigation button"
+    )
+    .forEach(
+        b =>
+        b.classList.remove("active")
+    );
+
+
+    if(button){
+
+        button.classList.add("active");
+
+    }
+
+
+    const titles={
+
+        dashboard:"Dashboard",
+
+        sales:"Sales / POS",
+
+        menu:"Menu & Items Management",
+
+        kitchen:"Current Orders & Kitchen",
+
+        reports:"Sales Reports"
+
+    };
+
+
+    document
+    .getElementById("pageTitle")
+    .textContent =
+        titles[page] || "Dashboard";
+
+
+    refreshAll();
+
+}
+
+
+/* =========================================================
+   PAGE 2 : DASHBOARD FUNCTIONS
+   وظائف لوحة التحكم
+========================================================= */
+
+function renderDashboard(){
+
+    const db = getDB();
+
+
+    const totalSales =
+        db.sales.reduce(
+            (sum,sale)=>
+                sum + Number(sale.total),
+            0
+        );
+
+
+    const today =
+        new Date()
+        .toLocaleDateString();
+
+
+    const todaySales =
+        db.sales
+        .filter(
+            sale =>
+                new Date(sale.date)
+                .toLocaleDateString()
+                === today
+        )
+        .reduce(
+            (sum,sale)=>
+                sum + Number(sale.total),
+            0
+        );
+
+
+    document
+    .getElementById("dashboardTotalSales")
+    .textContent =
+        "$" + totalSales.toFixed(2);
+
+
+    document
+    .getElementById("dashboardOrders")
+    .textContent =
+        db.orders.length;
+
+
+    document
+    .getElementById("dashboardItems")
+    .textContent =
+        db.menu.length;
+
+
+    document
+    .getElementById("dashboardToday")
+    .textContent =
+        "$" + todaySales.toFixed(2);
+
+
+    const orders =
+        db.orders
+        .slice()
+        .reverse()
+        .slice(0,8);
+
+
+    let html = "";
+
+
+    if(!orders.length){
+
+        html = `
+            <div style="
+                text-align:center;
+                padding:40px;
+                color:#777;
+            ">
+                No orders yet.
+            </div>
+        `;
+
+    }
+    else{
+
+        html = `
+            <table>
+
+            <thead>
+                <tr>
+                    <th>Order</th>
+                    <th>Customer</th>
+                    <th>Total</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+
+            <tbody>
+        `;
+
+
+        orders.forEach(order=>{
+
+            html += `
+                <tr>
+
+                    <td>
+                        #${order.id}
+                    </td>
+
+                    <td>
+                        ${order.customer}
+                    </td>
+
+                    <td>
+                        $${order.total.toFixed(2)}
+                    </td>
+
+                    <td>
+                        ${order.status}
+                    </td>
+
+                </tr>
+            `;
+
+        });
+
+
+        html += `
+            </tbody>
+            </table>
+        `;
+
+    }
+
+
+    document
+    .getElementById("recentOrders")
+    .innerHTML = html;
+
+}
+
+
+/* =========================================================
+   PAGE 3 : SALES / POS FUNCTIONS
+   وظائف شاشة المبيعات والطلبات
+========================================================= */
+
+let cart = [];
+
+let currentCategory = "All";
+
+
+function filterProducts(
+    category,
+    button
+){
+
+    currentCategory = category;
+
+
+    document
+    .querySelectorAll(".category-btn")
+    .forEach(
+        b =>
+        b.classList.remove("active")
+    );
+
+
+    if(button){
+
+        button.classList.add("active");
+
+    }
+
+
+    renderProducts();
+
+}
+
+
+function getCategoryIcon(category){
+
+    const icons = {
+
+        Burgers:"🍔",
+
+        Pizza:"🍕",
+
+        Pasta:"🍝",
+
+        Chicken:"🍗",
+
+        Drinks:"🥤",
+
+        Desserts:"🍰"
+
+    };
+
+
+    return icons[category] || "🍽️";
+
+}
+
+
+function renderProducts(){
+
+    const db = getDB();
+
+
+    let products =
+        db.menu.filter(
+            item =>
+                item.available
+        );
+
+
+    if(currentCategory !== "All"){
+
+        products =
+            products.filter(
+                item =>
+                    item.category
+                    === currentCategory
+            );
+
+    }
+
+
+    const grid =
+        document.getElementById(
+            "productGrid"
+        );
+
+
+    if(!grid) return;
+
+
+    grid.innerHTML = "";
+
+
+    products.forEach(item=>{
+
+        const card =
+            document.createElement("div");
+
+
+        card.className =
+            "product-card";
+
+
+        card.onclick =
+            function(){
+
+                addToCart(item.id);
+
+            };
+
+
+        card.innerHTML = `
+
+            <div class="product-icon">
+                ${getCategoryIcon(item.category)}
+            </div>
+
+            <h3>
+                ${item.name}
+            </h3>
+
+            <p>
+                ${item.category}
+            </p>
+
+            <div class="product-price">
+                $${item.price.toFixed(2)}
+            </div>
+
+        `;
+
+
+        grid.appendChild(card);
+
+    });
+
+}
+
+
+function addToCart(id){
+
+    const db = getDB();
+
+
+    const item =
+        db.menu.find(
+            product =>
+                product.id === id
+        );
+
+
+    if(!item) return;
+
+
+    const existing =
+        cart.find(
+            product =>
+                product.id === id
+        );
+
+
+    if(existing){
+
+        existing.quantity++;
+
+    }
+    else{
+
+        cart.push({
+
+            id:item.id,
+
+            name:item.name,
+
+            price:item.price,
+
+            quantity:1
+
+        });
+
+    }
+
+
+    renderCart();
+
+}
+
+
+function changeQuantity(
+    id,
+    change
+){
+
+    const item =
+        cart.find(
+            product =>
+                product.id === id
+        );
+
+
+    if(!item) return;
+
+
+    item.quantity += change;
+
+
+    if(item.quantity <= 0){
+
+        cart =
+            cart.filter(
+                product =>
+                    product.id !== id
+            );
+
+    }
+
+
+    renderCart();
+
+}
+
+
+function removeFromCart(id){
+
+    cart =
+        cart.filter(
+            item =>
+                item.id !== id
+        );
+
+
+    renderCart();
+
+}
+
+
+function renderCart(){
+
+    const container =
+        document.getElementById(
+            "cartContainer"
+        );
+
+
+    if(!container) return;
+
+
+    if(!cart.length){
+
+        container.innerHTML = `
+
+            <div style="
+                text-align:center;
+                color:#777;
+                padding:30px;
+            ">
+                Cart is empty
+            </div>
+
+        `;
+
+    }
+    else{
+
+        let html = "";
+
+
+        cart.forEach(item=>{
+
+            const itemTotal =
+                item.price *
+                item.quantity;
+
+
+            html += `
+
+                <div class="cart-item">
+
+                    <div class="cart-item-info">
+
+                        <div class="cart-item-name">
+                            ${item.name}
+                        </div>
+
+                        <div class="quantity-controls">
+
+                            <button
+                                type="button"
+                                onclick="changeQuantity(${item.id},-1)"
+                            >
+                                −
+                            </button>
+
+                            <b>
+                                ${item.quantity}
+                            </b>
+
+                            <button
+                                type="button"
+                                onclick="changeQuantity(${item.id},1)"
+                            >
+                                +
+                            </button>
+
+                            <button
+                                type="button"
+                                onclick="removeFromCart(${item.id})"
+                            >
+                                ❌
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                    <div class="cart-price">
+                        $${itemTotal.toFixed(2)}
+                    </div>
+
+                </div>
+
+            `;
+
+        });
+
+
+        container.innerHTML = html;
+
+    }
+
+
+    let subtotal = 0;
+
+
+    cart.forEach(item=>{
+
+        subtotal +=
+            item.price *
+            item.quantity;
+
+    });
+
+
+    const tax =
+        subtotal * 0.14;
+
+
+    const total =
+        subtotal + tax;
+
+
+    document
+    .getElementById("cartSubtotal")
+    .textContent =
+        "$" + subtotal.toFixed(2);
+
+
+    document
+    .getElementById("cartTax")
+    .textContent =
+        "$" + tax.toFixed(2);
+
+
+    document
+    .getElementById("cartTotal")
+    .textContent =
+        "$" + total.toFixed(2);
+
+}
+
+
+function clearCart(){
+
+    cart = [];
+
+    renderCart();
+
+}
+
+
+function placeOrder(){
+
+    const customer =
+        document
+        .getElementById("customerName")
+        .value
+        .trim();
+
+
+    if(!customer){
+
+        alert(
+            "Please enter customer name."
+        );
+
+        return;
+
+    }
+
+
+    if(!cart.length){
+
+        alert(
+            "Please add items to the order."
+        );
+
+        return;
+
+    }
+
+
+    const db = getDB();
+
+
+    let subtotal = 0;
+
+
+    cart.forEach(item=>{
+
+        subtotal +=
+            item.price *
+            item.quantity;
+
+    });
+
+
+    const tax =
+        subtotal * 0.14;
+
+
+    const total =
+        subtotal + tax;
+
+
+    const payment =
+        document
+        .getElementById("paymentMethod")
+        .value;
+
+
+    const order = {
+
+        id:Date.now(),
+
+        customer:customer,
+
+        items:
+            cart.map(
+                item => ({
+
+                    name:item.name,
+
+                    quantity:item.quantity,
+
+                    price:item.price
+
+                })
+            ),
+
+        subtotal:subtotal,
+
+        tax:tax,
+
+        total:total,
+
+        payment:payment,
+
+        status:"New",
+
+        date:
+            new Date().toISOString()
+
+    };
+
+
+    db.orders.push(order);
+
+
+    saveDB(db);
+
+
+    cart = [];
+
+
+    document
+    .getElementById("customerName")
+    .value = "";
+
+
+    renderCart();
+
+    refreshAll();
+
+
+    alert(
+        "Order sent to the kitchen successfully!"
+    );
+
+}
+
+
+/* =========================================================
+   PAGE 4 : MENU FUNCTIONS
+   وظائف إدارة المنيو
+========================================================= */
+
+function addMenuItem(){
+
+    const name =
+        document
+        .getElementById("newItemName")
+        .value
+        .trim();
+
+
+    const category =
+        document
+        .getElementById("newItemCategory")
+        .value;
+
+
+    const price =
+        Number(
+            document
+            .getElementById("newItemPrice")
+            .value
+        );
+
+
+    if(
+        !name ||
+        !price ||
+        price <= 0
+    ){
+
+        alert(
+            "Please enter valid item data."
+        );
+
+        return;
+
+    }
+
+
+    const db = getDB();
+
+
+    db.menu.push({
+
+        id:Date.now(),
+
+        name:name,
+
+        category:category,
+
+        price:price,
+
+        available:true
+
+    });
+
+
+    saveDB(db);
+
+
+    document
+    .getElementById("newItemName")
+    .value = "";
+
+
+    document
+    .getElementById("newItemPrice")
+    .value = "";
+
+
+    renderMenu();
+
+    renderProducts();
+
+    renderDashboard();
+
+
+    alert(
+        "Item added successfully!"
+    );
+
+}
+
+
+function renderMenu(search=""){
+
+    const db = getDB();
+
+
+    search =
+        search.toLowerCase();
+
+
+    const items =
+        db.menu.filter(
+            item =>
+                item.name
+                .toLowerCase()
+                .includes(search)
+                ||
+                item.category
+                .toLowerCase()
+                .includes(search)
+        );
+
+
+    let html = `
+
+        <table>
+
+            <thead>
+
+                <tr>
+
+                    <th>ID</th>
+
+                    <th>Item</th>
+
+                    <th>Category</th>
+
+                    <th>Price</th>
+
+                    <th>Status</th>
+
+                    <th>Action</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+    `;
+
+
+    items.forEach(item=>{
+
+        html += `
+
+            <tr>
+
+                <td>
+                    #${item.id}
+                </td>
+
+                <td>
+                    ${item.name}
+                </td>
+
+                <td>
+                    ${item.category}
+                </td>
+
+                <td>
+                    $${item.price.toFixed(2)}
+                </td>
+
+                <td>
+                    ${
+                        item.available
+                        ? "Available"
+                        : "Out of Stock"
+                    }
+                </td>
+
+                <td>
+
+                    <button
+                        type="button"
+                        class="btn ${
+                            item.available
+                            ? "btn-warning"
+                            : "btn-success"
+                        }"
+                        onclick="toggleItem(${item.id})"
+                    >
+                        ${
+                            item.available
+                            ? "Disable"
+                            : "Enable"
+                        }
+                    </button>
+
+                    <button
+                        type="button"
+                        class="btn btn-danger"
+                        onclick="deleteMenuItem(${item.id})"
+                    >
+                        Delete
+                    </button>
+
+                </td>
+
+            </tr>
+
+        `;
+
+    });
+
+
+    html += `
+
+            </tbody>
+
+        </table>
+
+    `;
+
+
+    document
+    .getElementById("menuTable")
+    .innerHTML = html;
+
+}
+
+
+function toggleItem(id){
+
+    const db = getDB();
+
+
+    const item =
+        db.menu.find(
+            item =>
+                item.id === id
+        );
+
+
+    if(!item) return;
+
+
+    item.available =
+        !item.available;
+
+
+    saveDB(db);
+
+
+    renderMenu();
+
+    renderProducts();
+
+}
+
+
+function deleteMenuItem(id){
+
+    if(
+        !confirm(
+            "Are you sure you want to delete this item?"
+        )
+    ){
+
+        return;
+
+    }
+
+
+    const db = getDB();
+
+
+    db.menu =
+        db.menu.filter(
+            item =>
+                item.id !== id
+        );
+
+
+    saveDB(db);
+
+
+    renderMenu();
+
+    renderProducts();
+
+    renderDashboard();
+
+}
+
+
+/* =========================================================
+   PAGE 5 : KITCHEN FUNCTIONS
+   وظائف المطبخ
+========================================================= */
+
+function renderKitchen(){
+
+    const db = getDB();
+
+
+    const containers = {
+
+        New:"newOrders",
+
+        Preparing:"preparingOrders",
+
+        Ready:"readyOrders",
+
+        Completed:"completedOrders"
+
+    };
+
+
+    Object.values(containers)
+    .forEach(id=>{
+
+        const element =
+            document.getElementById(id);
+
+        if(element){
+
+            element.innerHTML = "";
+
+        }
+
+    });
+
+
+    db.orders.forEach(order=>{
+
+        const container =
+            document.getElementById(
+                containers[order.status]
+                || "newOrders"
+            );
+
+
+        if(!container) return;
+
+
+        const card =
+            document.createElement("div");
+
+
+        card.className =
+            "order-card";
+
+
+        let items = "";
+
+
+        order.items.forEach(item=>{
+
+            items += `
+
+                <li>
+                    ${item.name}
+                    ×
+                    ${item.quantity}
+                </li>
+
+            `;
+
+        });
+
+
+        let action = "";
+
+
+        if(order.status === "New"){
+
+            action = `
+
+                <button
+                    type="button"
+                    class="btn btn-blue"
+                    onclick="changeOrderStatus(
+                        ${order.id},
+                        'Preparing'
+                    )"
+                >
+                    Start Preparing
+                </button>
+
+            `;
+
+        }
+
+        else if(
+            order.status === "Preparing"
+        ){
+
+            action = `
+
+                <button
+                    type="button"
+                    class="btn btn-success"
+                    onclick="changeOrderStatus(
+                        ${order.id},
+                        'Ready'
+                    )"
+                >
+                    Mark Ready
+                </button>
+
+            `;
+
+        }
+
+        else if(
+            order.status === "Ready"
+        ){
+
+            action = `
+
+                <button
+                    type="button"
+                    class="btn btn-primary"
+                    onclick="completeOrder(${order.id})"
+                >
+                    Complete Order
+                </button>
+
+            `;
+
+        }
+
+
+        card.innerHTML = `
+
+            <div class="order-head">
+
+                <span>
+                    #${order.id}
+                </span>
+
+                <span>
+                    ${order.customer}
+                </span>
+
+            </div>
+
+            <ul class="order-items">
+                ${items}
+            </ul>
+
+            <div class="order-total">
+
+                Total:
+                $${order.total.toFixed(2)}
+
+            </div>
+
+            ${action}
+
+        `;
+
+
+        container.appendChild(card);
+
+    });
+
+}
+
+
+function changeOrderStatus(
+    id,
+    status
+){
+
+    const db = getDB();
+
+
+    const order =
+        db.orders.find(
+            order =>
+                order.id === id
+        );
+
+
+    if(!order) return;
+
+
+    order.status = status;
+
+
+    saveDB(db);
+
+
+    renderKitchen();
+
+    renderDashboard();
+
+}
+
+
+function completeOrder(id){
+
+    const db = getDB();
+
+
+    const order =
+        db.orders.find(
+            order =>
+                order.id === id
+        );
+
+
+    if(!order) return;
+
+
+    if(order.status === "Completed"){
+
+        return;
+
+    }
+
+
+    order.status = "Completed";
+
+
+    db.sales.push({
+
+        id:Date.now(),
+
+        orderId:order.id,
+
+        customer:order.customer,
+
+        items:order.items,
+
+        subtotal:order.subtotal,
+
+        tax:order.tax,
+
+        total:order.total,
+
+        payment:order.payment,
+
+        date:new Date().toISOString()
+
+    });
+
+
+    saveDB(db);
+
+
+    renderKitchen();
+
+    renderDashboard();
+
+    renderSales();
+
+    renderReports();
+
+}
+
+
+/* =========================================================
+   SALES TABLE
+   جدول المبيعات
+========================================================= */
+
+function renderSales(){
+
+    const db = getDB();
+
+
+    let html = `
+
+        <table>
+
+            <thead>
+
+                <tr>
+
+                    <th>Invoice</th>
+
+                    <th>Customer</th>
+
+                    <th>Total</th>
+
+                    <th>Payment</th>
+
+                    <th>Date</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+    `;
+
+
+    if(!db.sales.length){
+
+        html += `
+
+            <tr>
+
+                <td
+                    colspan="5"
+                    style="text-align:center;padding:30px;"
+                >
+                    No completed sales yet.
+                </td>
+
+            </tr>
+
+        `;
+
+    }
+
+
+    db.sales
+    .slice()
+    .reverse()
+    .forEach(sale=>{
+
+        html += `
+
+            <tr>
+
+                <td>
+                    INV-${sale.id}
+                </td>
+
+                <td>
+                    ${sale.customer}
+                </td>
+
+                <td>
+                    $${sale.total.toFixed(2)}
+                </td>
+
+                <td>
+                    ${sale.payment}
+                </td>
+
+                <td>
+                    ${new Date(
+                        sale.date
+                    ).toLocaleString()}
+                </td>
+
+            </tr>
+
+        `;
+
+    });
+
+
+    html += `
+
+            </tbody>
+
+        </table>
+
+    `;
+
+
+    document
+    .getElementById("salesTable")
+    .innerHTML = html;
+
+}
+
+
+/* =========================================================
+   PAGE 6 : REPORT FUNCTIONS
+   وظائف التقارير
+========================================================= */
+
+function renderReports(){
+
+    const db = getDB();
+
+
+    const total =
+        db.sales.reduce(
+            (sum,sale)=>
+                sum + Number(sale.total),
+            0
+        );
+
+
+    const count =
+        db.sales.length;
+
+
+    const average =
+        count
+        ? total / count
+        : 0;
+
+
+    document
+    .getElementById("reportTotal")
+    .textContent =
+        "$" + total.toFixed(2);
+
+
+    document
+    .getElementById("reportOrders")
+    .textContent =
+        count;
+
+
+    document
+    .getElementById("reportAverage")
+    .textContent =
+        "$" + average.toFixed(2);
+
+
+    let html = `
+
+        <table>
+
+            <thead>
+
+                <tr>
+
+                    <th>Invoice</th>
+
+                    <th>Customer</th>
+
+                    <th>Amount</th>
+
+                    <th>Payment</th>
+
+                    <th>Date</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+    `;
+
+
+    db.sales
+    .slice()
+    .reverse()
+    .forEach(sale=>{
+
+        html += `
+
+            <tr>
+
+                <td>
+                    INV-${sale.id}
+                </td>
+
+                <td>
+                    ${sale.customer}
+                </td>
+
+                <td>
+                    $${sale.total.toFixed(2)}
+                </td>
+
+                <td>
+                    ${sale.payment}
+                </td>
+
+                <td>
+                    ${new Date(
+                        sale.date
+                    ).toLocaleString()}
+                </td>
+
+            </tr>
+
+        `;
+
+    });
+
+
+    html += `
+
+            </tbody>
+
+        </table>
+
+    `;
+
+
+    document
+    .getElementById("reportTable")
+    .innerHTML = html;
+
+}
+
+
+/* =========================================================
+   REFRESH ALL
+========================================================= */
+
+function refreshAll(){
+
+    renderDashboard();
+
+    renderProducts();
+
+    renderCart();
+
+    renderMenu();
+
+    renderKitchen();
+
+    renderSales();
+
+    renderReports();
+
+}
+
+
+/* =========================================================
+   PAGE LOAD
+========================================================= */
+
+window.addEventListener(
+    "DOMContentLoaded",
+    function(){
+
+        const loggedIn =
+            localStorage.getItem(
+                "restaurant_logged_in"
+            );
+
+
+        if(loggedIn === "true"){
+
+            document
+            .getElementById("loginPage")
+            .style.display = "none";
+
+
+            document
+            .getElementById("app")
+            .style.display = "block";
+
+
+            refreshAll();
+
+        }
+        else{
+
+            document
+            .getElementById("loginPage")
+            .style.display = "flex";
+
+
+            document
+            .getElementById("app")
+            .style.display = "none";
+
+        }
+
+    }
+);
+
+
+/* =========================================================
+   ENTER KEY
+========================================================= */
+
+document.addEventListener(
+    "keydown",
+    function(event){
+
+        const loginPage =
+            document.getElementById(
+                "loginPage"
+            );
+
+
+        if(
+            event.key === "Enter" &&
+            loginPage &&
+            loginPage.style.display !== "none"
+        ){
+
+            login();
+
+        }
+
+    }
+);
+
+</script>
+
+</body>
+</html>
